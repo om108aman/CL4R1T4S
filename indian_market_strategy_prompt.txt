@@ -1,0 +1,28 @@
+Act as a Pine Script v6 Expert and Quantitative Developer for the Indian Stock Market (NSE/BSE).
+
+Build a highly responsive, low-latency trading strategy for NIFTY 50 and Bank NIFTY (5m / 15m timeframes).
+Use the following optimal combination of near-zero-latency indicators from different categories:
+
+1. TREND: Jurik Moving Average (JMA)
+2. MOMENTUM: Laguerre RSI
+3. NOISE FILTER: Ehlers Super Smoother Filter
+4. VOLATILITY/TRAILING STOP: Modified ATR Trailing Stop
+
+### STRATEGY LOGIC & CONDITIONS:
+
+**Long Entry (BUY):**
+- Price crosses above the Ehlers Super Smoother Filter.
+- JMA slope is positive (JMA > JMA[1]).
+- Laguerre RSI crosses above 0.20 (oversold recovery).
+
+**Short Entry (SELL):**
+- Price crosses below the Ehlers Super Smoother Filter.
+- JMA slope is negative (JMA < JMA[1]).
+- Laguerre RSI crosses below 0.80 (overbought reversal).
+
+**Exit / Trade Management:**
+- Trailing Stop: Use ATR Trailing Stop (Factor: 2.0 or 3.0). Exit Long when price closes below ATR Stop. Exit Short when price closes above ATR Stop.
+- Time Filter: Restrict entries to Indian Market hours (09:15 AM to 03:15 PM IST) to avoid overnight gaps and closing volatility.
+
+### OUTPUT:
+Provide the complete, error-free Pine Script v6 code using precise, clean logic. Include non-repainting execution parameters (calc_on_every_tick=false) and plot the indicators clearly on the chart.
